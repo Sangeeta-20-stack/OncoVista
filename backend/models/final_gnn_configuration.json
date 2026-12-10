@@ -1,0 +1,47 @@
+{
+    "model_name": "Graph Optimized Multi-view GCN",
+    "architecture": "MultiViewGCN",
+    "graph_configuration": "G3",
+    "k_neighbors": 10,
+    "similarity_metric": "cosine",
+    "modalities": [
+        "rna",
+        "mut",
+        "mirna",
+        "protein"
+    ],
+    "input_dimensions": {
+        "rna": 100,
+        "mut": 50,
+        "mirna": 50,
+        "protein": 50
+    },
+    "hidden_dim": 32,
+    "embedding_dim": 16,
+    "fusion_dim": 32,
+    "dropout": 0.5,
+    "num_classes": 3,
+    "class_mapping": {
+        "0": "Stage I",
+        "1": "Stage II",
+        "2": "Stage III"
+    },
+    "random_seed": 42,
+    "best_epoch": 43,
+    "total_parameters": 12419,
+    "class_weighting": "square-root",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "training_patients": 291,
+    "validation_patients": 73,
+    "test_patients": 91,
+    "selection_metric": "Macro F1",
+    "validation_results": {
+        "Model": "Final Graph Optimized GNN",
+        "Accuracy (%)": 58.9041095890411,
+        "Balanced Accuracy (%)": 46.67260843731432,
+        "Macro F1 (%)": 48.07097664240521
+    },
+    "model_frozen": true
+}
