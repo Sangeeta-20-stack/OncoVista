@@ -1,0 +1,47 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies
+node_modules/
+dist/
+build/
+
+# Research resources
+backend/resources/
+backend/preprocessing_objects/
+sample_data/
+research_outputs/
+
+# Trained ML models
+*.pth
+*.pt
+*.pkl
+*.joblib
+
+# Molecular datasets
+*.npz
+*.npy
+*.csv
+*.xlsx
+*.parquet
+
+# Research archives and notebooks
+*.zip
+*.ipynb
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
