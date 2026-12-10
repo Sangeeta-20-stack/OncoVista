@@ -1,0 +1,8 @@
+{
+    "python": "3.13.18",
+    "pytorch": "2.14.1+cpu",
+    "torch_geometric": "2.8.1",
+    "scikit_learn": "1.6.1",
+    "numpy": "2.4.6",
+    "device": "cpu"
+}

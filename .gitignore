@@ -7,39 +7,19 @@ env/
 __pycache__/
 *.pyc
 *.pyo
+.pytest_cache/
 
-# Environment variables
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
 # Frontend dependencies
 node_modules/
+
+# Build outputs
 dist/
 build/
-
-# Research resources
-backend/resources/
-backend/preprocessing_objects/
-sample_data/
-research_outputs/
-
-# Trained ML models
-*.pth
-*.pt
-*.pkl
-*.joblib
-
-# Molecular datasets
-*.npz
-*.npy
-*.csv
-*.xlsx
-*.parquet
-
-# Research archives and notebooks
-*.zip
-*.ipynb
 
 # Editor and operating system files
 .vscode/
