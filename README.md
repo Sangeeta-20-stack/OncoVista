@@ -1,86 +1,157 @@
 # 🧬 OncoVista
+### Breast Cancer Stage Prediction Using Integrated Multi-Omics Data and Graph Neural Networks
 
-## Breast Cancer Stage Prediction Using Integrated Multi-Omics Data and Graph Neural Networks
+<p align="center">
+  A full-stack research application integrating multi-omics molecular data with a pretrained MultiViewGCN model for breast cancer stage classification.
+</p>
 
-OncoVista is a full-stack research application that integrates a trained multi-view graph convolutional neural network with a FastAPI backend and a React frontend for breast cancer stage classification.
+<p align="center">
+  <img src="https://img.shields.io/badge/Research-Academic%20Prototype-7B61FF?style=for-the-badge" alt="Academic Research Prototype" />
+  <img src="https://img.shields.io/badge/Deep%20Learning-PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+</p>
 
-## Key Features
+---
 
-- Integrated multi-omics molecular analysis.
-- Frozen, pretrained MultiViewGCN model.
+## 📌 Project Overview
+
+**OncoVista** is a full-stack academic research application designed to explore breast cancer stage classification using integrated multi-omics data and Graph Neural Networks (GNNs).
+
+The application combines a pretrained **MultiView Graph Convolutional Network (MultiViewGCN)** with a FastAPI backend and React frontend. It supports molecular data submission, automated preprocessing, model inference, and interactive visualization of stage-wise prediction scores.
+
+The deployed application uses frozen, pretrained model weights and CPU-based inference.
+
+> **Research note:** OncoVista is an experimental research prototype. Its current evaluation results demonstrate important limitations in predictive performance and generalization. It is not intended for clinical use.
+
+## 🖥️ Project Preview
+
+<!-- Replace this image with your actual application screenshot -->
+<p align="center">
+  <img src="./screenshots/oncovista-dashboard.png" alt="OncoVista Application Dashboard" width="90%" />
+</p>
+
+<p align="center">
+  <i>OncoVista application interface — replace with an actual screenshot.</i>
+</p>
+
+## ✨ Key Features
+
+- **Integrated Multi-Omics Analysis** – Combines multiple molecular data modalities for research-oriented classification.
+- **Pretrained MultiViewGCN Model** – Uses frozen, trained Graph Neural Network weights for inference.
+- **Automated Molecular Preprocessing** – Applies the project's preprocessing pipeline to submitted molecular data.
+- **CSV Data Submission** – Supports molecular data input through CSV files.
+- **Preprocessed JSON Input** – Accepts structured JSON input for prediction.
+- **Synthetic Patient Demonstration** – Provides a demonstration workflow using synthetic patient data.
+- **Stage-Wise Score Visualization** – Displays model scores for supported cancer stages.
+- **Downloadable Prediction Reports** – Generates downloadable JSON prediction reports.
+- **Printable Research Reports** – Supports printable research-oriented prediction summaries.
+- **Molecular Feature Validation** – Validates submitted molecular features against expected input requirements.
+- **Research Performance Dashboard** – Presents model evaluation results and research limitations.
+
+## 🧰 Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript, CSS |
+| Backend | Python, FastAPI, Uvicorn |
+| Deep Learning | PyTorch |
+| Graph Neural Networks | PyTorch Geometric |
+| Preprocessing | Scikit-learn |
+| Data Processing | NumPy, Pandas |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
+
+## 🧪 Dataset
+
+The research uses integrated **TCGA-BRCA multi-omics data**.
+
+### Molecular Data
+
+| Molecular Modality | Original Features | Selected Features |
+|---|---:|---:|
+| RNA Expression | 19,485 | 100 |
+| Somatic Mutation | 13,319 | 50 |
+| MicroRNA | 1,553 | 50 |
+| Protein Expression | 223 | 50 |
+| **Total** | **34,580** | **250** |
+
+After excluding Stage IV, the research dataset retained **455 patients**.
+
+### Dataset Split
+
+| Dataset | Patients |
+|---|---:|
+| Training | 291 |
+| Validation | 73 |
+| Testing | 91 |
+| **Total** | **455** |
+
+## 🧠 Model Architecture
+
+OncoVista integrates a **MultiViewGCN (Multi-View Graph Convolutional Network)** architecture to process integrated molecular representations.
+
+### Model Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Architecture | MultiViewGCN |
+| Graph Construction | K-Nearest Neighbors (KNN) |
+| Distance Metric | Cosine Distance |
+| Number of Neighbors | 10 |
+| Hidden Dimension | 32 |
+| Embedding Dimension | 16 |
+| Fusion Dimension | 32 |
+| Dropout | 0.5 |
+| Total Parameters | 12,419 |
+| Supported Classes | Stage I, Stage II, Stage III |
+
+### Inference Configuration
+
+- Frozen pretrained model weights.
+- CPU-based model inference.
 - Automated molecular preprocessing.
-- CSV-based molecular data submission.
-- Preprocessed JSON input.
-- Synthetic patient demonstration.
-- Stage-wise model score visualization.
-- Downloadable JSON prediction reports.
-- Printable research reports.
-- Molecular feature validation.
-- Research performance and limitations dashboard.
+- Graph-based molecular representation.
 
-## Technology Stack
+## 📊 Research Evaluation
 
-| Component             | Technology                   |
-| --------------------- | ---------------------------- |
-| Frontend              | React, Vite, JavaScript, CSS |
-| Backend               | Python, FastAPI, Uvicorn     |
-| Deep Learning         | PyTorch                      |
-| Graph Neural Networks | PyTorch Geometric            |
-| Preprocessing         | Scikit-learn                 |
-| Data Processing       | NumPy, Pandas                |
-| Testing               | Pytest                       |
-| Version Control       | Git and GitHub               |
+The model was evaluated on a held-out test batch containing 91 patients.
 
-## Dataset
+### Held-Out Test Results
 
-The research uses integrated TCGA-BRCA multi-omics data.
+| Evaluation Metric | Result |
+|---|---:|
+| Accuracy | 46.15% |
+| Balanced Accuracy | 29.52% |
+| Macro F1-Score | 28.91% |
+| Stage I Recall | 0.00% |
+| Test Patients | 91 |
 
-| Molecular modality | Original features | Selected features |
-| ------------------ | ----------------: | ----------------: |
-| RNA Expression     |            19,485 |               100 |
-| Somatic Mutation   |            13,319 |                50 |
-| MicroRNA           |             1,553 |                50 |
-| Protein Expression |               223 |                50 |
-| Total              |            34,580 |               250 |
+### Performance Interpretation
 
-After excluding Stage IV, 455 patients were retained.
+The held-out evaluation results indicate limited predictive performance.
 
-- Training: 291 patients
-- Validation: 73 patients
-- Testing: 91 patients
+- Accuracy and balanced accuracy were below the majority-class baseline.
+- Stage I recall was zero in the held-out batch.
+- The results indicate significant limitations in model generalization.
 
-## Model Architecture
+These metrics should be interpreted as research evaluation results, not evidence of clinical effectiveness.
 
-- Architecture: MultiViewGCN
-- Graph construction: K-nearest neighbors
-- Distance metric: Cosine distance
-- Number of neighbors: 10
-- Hidden dimension: 32
-- Embedding dimension: 16
-- Fusion dimension: 32
-- Dropout: 0.5
-- Total parameters: 12,419
-- Supported classes: Stage I, Stage II and Stage III
+## ⚙️ How It Works
 
-The deployed model uses frozen trained weights and CPU-based inference.
+The application follows this general workflow:
 
-## Research Evaluation
+1. **Data Submission** – Submit molecular data through CSV or preprocessed JSON input.
+2. **Input Validation** – Validate the submitted molecular features.
+3. **Preprocessing** – Apply the integrated molecular preprocessing pipeline.
+4. **Graph Processing** – Prepare graph-based molecular representations.
+5. **Model Inference** – Run the pretrained MultiViewGCN model.
+6. **Result Visualization** – Display stage-wise model scores.
+7. **Report Generation** – Download JSON prediction reports or print research summaries.
 
-Held-out batch test results:
+## 📁 Project Structure
 
-| Metric            | Result |
-| ----------------- | -----: |
-| Accuracy          | 46.15% |
-| Balanced accuracy | 29.52% |
-| Macro F1-score    | 28.91% |
-| Stage I recall    |  0.00% |
-| Test patients     |     91 |
-
-The model's accuracy and balanced accuracy were below the majority-class baseline. These results demonstrate significant limitations in generalization.
-
-## Project Structure
-
-```
+```text
 OncoVista/
 ├── backend/
 │   ├── models/
@@ -96,6 +167,7 @@ OncoVista/
 │   ├── prediction_service.py
 │   ├── schemas.py
 │   └── requirements.txt
+│
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
@@ -105,6 +177,7 @@ OncoVista/
 │   │   └── main.jsx
 │   ├── index.html
 │   └── package.json
+│
 ├── sample_data/
 ├── research_outputs/
 ├── docs/
@@ -112,98 +185,121 @@ OncoVista/
 └── README.md
 ```
 
-## Installation
+## 🚀 Getting Started
 
-Requirements:
+### Prerequisites
 
-- Compatible Python 3.13 environment
-- Node.js compatible with the project's Vite version
+Make sure you have the following installed:
+
+- Python 3.13 compatible environment
+- Node.js version compatible with the project's Vite version
 - npm
 - Git
 
-Install backend dependencies from the project root:
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/OncoVista.git
+cd OncoVista
+```
+
+Replace `YOUR_USERNAME` with your GitHub username and adjust the repository URL if needed.
+
+### 2. Install Backend Dependencies
+
+From the project root:
 
 ```bash
 python -m pip install -r backend/requirements.txt
 ```
 
-Install frontend dependencies:
+### 3. Install Frontend Dependencies
 
 ```bash
 cd frontend
 npm ci
 ```
 
-### Required Model Resources
+### 4. Restore Required Model Resources
 
-The following resources must be restored separately from the original research archive.
+The following resources must be restored separately from the original research archive. They are intentionally excluded from GitHub.
 
-**backend/models/**
+**`backend/models/`**
 
-- final_breast_cancer_gnn.pth
+```text
+final_breast_cancer_gnn.pth
+```
 
-**backend/resources/**
+**`backend/resources/`**
 
-- final_reference_training_graphs.pth
-- final_reference_test_graphs.pth
-- final_reference_molecular_features.npz
-- final_evaluation_arrays.npz
-- final_software_environment.json
-- final_prediction_function.py
+```text
+final_reference_training_graphs.pth
+final_reference_test_graphs.pth
+final_reference_molecular_features.npz
+final_evaluation_arrays.npz
+final_software_environment.json
+final_prediction_function.py
+```
 
-**backend/preprocessing_objects/**
+**`backend/preprocessing_objects/`**
 
-- multiview_gnn_preprocessor.joblib
-- multiview_gnn_label_encoder.joblib
+```text
+multiview_gnn_preprocessor.joblib
+multiview_gnn_label_encoder.joblib
+```
 
-These resources are intentionally excluded from GitHub. Use only trusted model and preprocessing artifacts.
+Use only trusted model and preprocessing artifacts from the original research archive. The application requires these resources to perform inference.
 
-## Running the Application
+### 5. Run the Backend
 
-From the project root, start the backend:
+From the project root:
 
 ```bash
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-In a separate terminal, start the frontend:
+### 6. Run the Frontend
+
+Open a separate terminal:
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Application URLs:
+### 7. Access the Application
 
-- Frontend: http://localhost:5173
-- Backend: http://127.0.0.1:8000
-- API documentation: http://127.0.0.1:8000/docs
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://127.0.0.1:8000 |
+| API Documentation | http://127.0.0.1:8000/docs |
 
-## API Endpoints
+## 🔌 API Endpoints
 
-| Method | Endpoint            | Purpose                 |
-| ------ | ------------------- | ----------------------- |
-| GET    | /                   | Application information |
-| GET    | /api/health         | Backend health          |
-| GET    | /api/model/info     | Model information       |
-| GET    | /api/input/schema   | Input requirements      |
-| GET    | /api/templates/csv  | CSV template            |
-| GET    | /api/templates/json | JSON template           |
-| POST   | /api/predict/csv    | CSV prediction          |
-| POST   | /api/predict/json   | JSON prediction         |
-| POST   | /api/predict/demo   | Synthetic demonstration |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Application information |
+| GET | `/api/health` | Backend health check |
+| GET | `/api/model/info` | Model information |
+| GET | `/api/input/schema` | Input requirements |
+| GET | `/api/templates/csv` | CSV template |
+| GET | `/api/templates/json` | JSON template |
+| POST | `/api/predict/csv` | CSV-based prediction |
+| POST | `/api/predict/json` | JSON-based prediction |
+| POST | `/api/predict/demo` | Synthetic demonstration |
 
-## Testing
+## 🧪 Testing
 
-A total of 160 automated backend tests passed across separate test runs during development.
+A total of **160 automated backend tests** passed across separate test runs during development.
 
-To run the backend test suite:
+Run the backend test suite:
 
 ```bash
 python -m pytest backend/tests
 ```
 
-To build the frontend:
+Build the frontend for production:
 
 ```bash
 cd frontend
@@ -212,16 +308,11 @@ npm run build
 
 The frontend production build was successfully verified during development.
 
-## Image
+## ⚠️ Research Limitations
 
-<img width="1387" height="752" alt="image" src="https://github.com/user-attachments/assets/c30bd077-d8fa-45a1-9008-7a4c056b434e" />
+The current implementation has several important limitations:
 
-<img width="1352" height="696" alt="image" src="https://github.com/user-attachments/assets/b1d827ef-a6c8-4de8-8153-80c3e4226489" />
-
-
-## Research Limitations
-
-- Stage IV classification is unsupported.
+- Stage IV classification is not supported.
 - Held-out test performance is limited.
 - Stage I recall was zero in the held-out batch evaluation.
 - Individual-patient inference can differ from batch inference.
@@ -230,10 +321,41 @@ The frontend production build was successfully verified during development.
 - External clinical validation has not been performed.
 - Production security and public deployment require additional work.
 
-## Disclaimer
+These limitations are important when interpreting the model's predictions and evaluation results.
 
-OncoVista is an academic research prototype. It must not be used for clinical diagnosis, cancer staging, treatment selection or medical decisions.
+## 🔮 Future Scope
 
-## Project Status
+Potential areas for further research and development include:
 
-Core machine learning integration, backend development, frontend development and local application integration have been implemented. Further research validation and deployment preparation remain necessary.
+- Improving model generalization and predictive performance.
+- Exploring alternative model architectures.
+- Further investigating class imbalance and stage-wise performance.
+- Strengthening preprocessing consistency and validation.
+- Conducting external validation on independent datasets.
+- Improving application security and deployment readiness.
+
+These are prospective research directions, not claims about currently implemented functionality.
+
+## ⚕️ Disclaimer
+
+**OncoVista is an academic research prototype.**
+
+It must not be used for clinical diagnosis, cancer staging, treatment selection, or any medical decision-making.
+
+The predictions and model scores are experimental outputs and do not represent validated clinical probabilities. Clinical validation and appropriate regulatory review would be required before any real-world medical application.
+
+## 📌 Project Status
+
+<code>Core research integration implemented — further validation and deployment preparation ongoing.</code>
+
+Core machine learning integration, backend development, frontend development, and local application integration have been implemented. Further research validation and deployment preparation remain necessary.
+
+---
+
+<p align="center">
+  Developed as an academic research project exploring the application of Multi-Omics Data and Graph Neural Networks in breast cancer stage classification.
+</p>
+
+<p align="center">
+  <b>OncoVista | Multi-Omics + Graph Neural Networks</b>
+</p>
