@@ -26,22 +26,17 @@ The deployed application uses frozen, pretrained model weights and CPU-based inf
 
 ## 🖥️ Project Preview
 
-<!-- Replace this image with your actual application screenshot -->
 <p align="center">
-  <img width="1387" height="752" alt="Screenshot 2026-12-11 190647" src="https://github.com/user-attachments/assets/bf7c6a48-3c9e-4828-b74d-bffee0bae007" />
-
-  <img width="1391" height="755" alt="Screenshot 2026-12-11 190241" src="https://github.com/user-attachments/assets/730d3ae9-1592-471f-b9b9-33f2aaebf9b4" />
-
-" alt="OncoVista Application Dashboard" width="90%" />
+  <img
+    src="https://github.com/user-attachments/assets/a31d9d20-d95a-4a20-8637-64489eb2548f"
+    alt="OncoVista Dashboard"
+    width="90%"
+  />
 </p>
-<img src="<img width="1387" height="752" alt="Screenshot 2026-12-11 190647" src="![Uploading Screenshot 2026-12-11 190241.png…]()
-" />
-" alt="OncoVista Application Dashboard" width="90%" />
-</p>
+
 <p align="center">
-  <i>OncoVista application interface — replace with an actual screenshot.</i>
+  <i>OncoVista — Multi-Omics Breast Cancer Stage Classification Dashboard</i>
 </p>
-
 ## ✨ Key Features
 
 - **Integrated Multi-Omics Analysis** – Combines multiple molecular data modalities for research-oriented classification.
