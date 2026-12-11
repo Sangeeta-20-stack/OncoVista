@@ -1,4 +1,4 @@
-# OncoVista
+# 🧬 OncoVista
 
 ## Breast Cancer Stage Prediction Using Integrated Multi-Omics Data and Graph Neural Networks
 
@@ -211,6 +211,13 @@ npm run build
 ```
 
 The frontend production build was successfully verified during development.
+
+## Image
+
+<img width="1387" height="752" alt="image" src="https://github.com/user-attachments/assets/c30bd077-d8fa-45a1-9008-7a4c056b434e" />
+
+<img width="1352" height="696" alt="image" src="https://github.com/user-attachments/assets/b1d827ef-a6c8-4de8-8153-80c3e4226489" />
+
 
 ## Research Limitations
 
