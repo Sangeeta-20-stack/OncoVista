@@ -28,9 +28,13 @@ The deployed application uses frozen, pretrained model weights and CPU-based inf
 
 <!-- Replace this image with your actual application screenshot -->
 <p align="center">
-  <img src="./screenshots/oncovista-dashboard.png" alt="OncoVista Application Dashboard" width="90%" />
+  <img src="<img width="1387" height="752" alt="Screenshot 2026-12-11 190647" src="https://github.com/user-attachments/assets/36cc86ab-2b41-4dfa-9b7a-e8c5056f17d0" />
+" alt="OncoVista Application Dashboard" width="90%" />
 </p>
-
+<img src="<img width="1387" height="752" alt="Screenshot 2026-12-11 190647" src="![Uploading Screenshot 2026-12-11 190241.png…]()
+" />
+" alt="OncoVista Application Dashboard" width="90%" />
+</p>
 <p align="center">
   <i>OncoVista application interface — replace with an actual screenshot.</i>
 </p>
